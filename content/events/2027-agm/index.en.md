@@ -1,7 +1,7 @@
 ---
 title: Annual general meeting 2027
-date: 2027-02-28
-date_tbc: true
+date: 2027-02-20
+date_tbc: false
 category: event
 summary: Hear the year in review and elect the new committee.
 photos: []
