@@ -1,12 +1,11 @@
 ---
-title: "Annual general meeting 2027"
+title: Annual general meeting 2027
 date: 2027-02-28
-category: event
-summary: "Hear the year in review and elect the new committee."
-photos: []
 date_tbc: true
+category: event
+summary: Hear the year in review and elect the new committee.
+photos: []
+machine_translated: false
 ---
 
-Sample upcoming event. Add the venue, time and how to reply here.
-
-The meeting elects the committee for the coming year. After it, the committee page on this site is updated with the new names.
+Annual general meeting 2027 will be held on 20 February 2027 (Saturday).
