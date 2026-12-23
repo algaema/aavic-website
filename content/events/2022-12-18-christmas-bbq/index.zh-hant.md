@@ -5,11 +5,6 @@ category: event
 summary: "我們的年終燒烤聚會。"
 photos:
   - photo-1.webp
-  - photo-2.webp
-  - photo-3.webp
-  - photo-4.webp
-  - photo-5.webp
-  - photo-6.webp
 machine_translated: true
 ---
 

@@ -2,7 +2,7 @@
 
 Bilingual website (English and Traditional Chinese) built with Hugo, edited through Sveltia CMS and published on GitHub Pages.
 
-**This is a sample.** The pictures are illustrations and some text is placeholder. The design and plan have not yet been approved by the committee.
+**This is a sample.** Some pictures are illustrations and some text is placeholder. The design and plan have not yet been approved by the committee.
 
 - Setting up, running and handing over: [HANDOVER.md](HANDOVER.md)
 - Instructions for Claude Code: [CLAUDE.md](CLAUDE.md)

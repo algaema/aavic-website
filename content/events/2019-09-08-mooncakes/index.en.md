@@ -8,8 +8,6 @@ photos:
   - photo-2.webp
   - photo-3.webp
   - photo-4.webp
-  - photo-5.webp
-  - photo-6.webp
 ---
 
 Sample write-up. Mooncakes are shared at the Mid-Autumn Festival, which falls in September or October. In Melbourne that is the start of spring.

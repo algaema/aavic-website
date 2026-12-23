@@ -6,10 +6,6 @@ summary: "Bamboo leaves, sticky rice and string, ahead of the Dragon Boat Festiv
 photos:
   - photo-1.webp
   - photo-2.webp
-  - photo-3.webp
-  - photo-4.webp
-  - photo-5.webp
-  - photo-6.webp
 ---
 
 Sample write-up. Rice dumplings (zongzi) are made for the Dragon Boat Festival: sticky rice and fillings, folded in leaves and tied with string.

@@ -8,8 +8,6 @@ photos:
   - photo-2.webp
   - photo-3.webp
   - photo-4.webp
-  - photo-5.webp
-  - photo-6.webp
 ---
 
 示範內容。中秋節在九月或十月，墨爾本正值春天。
