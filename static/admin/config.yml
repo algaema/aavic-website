@@ -1,9 +1,11 @@
 # Editing form for the website. Full options: https://sveltiacms.app/en/docs
 backend:
   name: github
-  repo: algaema/aavic-website        # CHANGE: GitHub organisation and repository name
+  repo: algaema/aavic-website        # CHANGE if the repository moves
   branch: main
-  # base_url: https://...          # add when the sign-in service is set up (HANDOVER.md, step 4)
+  # Sign-in service (Sveltia CMS Additions on Cloudflare). CHANGE base_url if it moves.
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.algaema.workers.dev
 
 media_folder: static/uploads
 public_folder: /uploads
