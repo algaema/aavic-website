@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .RawSummary }}{{ . }}{{ else }}{{ T "intro" }}{{ end }}">
+{{ if site.Params.sample }}<meta name="robots" content="noindex">{{ end }}
+{{ range .Translations }}<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+{{ end }}<style>
+@font-face{font-family:"Alegreya";font-weight:700;font-display:swap;src:url("{{ "fonts/alegreya-latin-700-normal.woff2" | relURL }}") format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url("{{ "fonts/alegreya-sans-latin-400-normal.woff2" | relURL }}") format("woff2")}
+@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url("{{ "fonts/alegreya-sans-latin-700-normal.woff2" | relURL }}") format("woff2")}
+@font-face{font-family:"Banner ZH";font-weight:700;font-display:swap;src:url("{{ "fonts/banner-zh.woff2" | relURL }}") format("woff2")}
+</style>
+{{ with resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+{{ with resources.Get "js/main.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+</head>
+<body>
+<a class="skip" href="#main">{{ T "skip" }}</a>
+{{ if site.Params.sample }}<p class="sample">{{ T "sample" }}</p>{{ end }}
+<div class="frame">
+{{ partial "masthead.html" . }}
+<div class="page">
+{{ partial "nav.html" . }}
+<main id="main">{{ block "main" . }}{{ end }}</main>
+{{ partial "footer.html" . }}
+</div>
+</div>
+</body>
+</html>

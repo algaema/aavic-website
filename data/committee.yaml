@@ -1,0 +1,8 @@
+term: "2027"
+people:
+  - { role_en: President, role_zh: 會長, name_en: "", name_zh: "", college: "" }
+  - { role_en: Vice President, role_zh: 副會長, name_en: "", name_zh: "", college: "" }
+  - { role_en: Vice President, role_zh: 副會長, name_en: "", name_zh: "", college: "" }
+  - { role_en: Secretary, role_zh: 秘書, name_en: "", name_zh: "", college: "" }
+  - { role_en: Treasurer, role_zh: 司庫, name_en: "", name_zh: "", college: "" }
+  - { role_en: Website administrator, role_zh: 網站管理, name_en: "", name_zh: "", college: "" }

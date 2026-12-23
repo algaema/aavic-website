@@ -1,0 +1,100 @@
+# Editing form for the website. Full options: https://sveltiacms.app/en/docs
+backend:
+  name: github
+  repo: algaema/aavic-website        # CHANGE: GitHub organisation and repository name
+  branch: main
+  # base_url: https://...          # add when the sign-in service is set up (HANDOVER.md, step 4)
+
+media_folder: static/uploads
+public_folder: /uploads
+
+# Shrinks photos in the editor's browser, before they reach GitHub.
+media_libraries:
+  default:
+    config:
+      multiple: true
+      transformations:
+        raster_image: { format: webp, quality: 82, width: 1600, height: 1600 }
+
+i18n:
+  structure: multiple_files
+  locales: [en, zh-hant]
+  default_locale: en
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: events
+    label: News and events
+    label_singular: post
+    folder: content/events
+    path: "{{slug}}/index"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    media_folder: ""
+    public_folder: ""
+    create: true
+    i18n: true
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string, i18n: true }
+      - { name: date, label: Date of event, widget: datetime, type: date, format: YYYY-MM-DD, i18n: duplicate }
+      - { name: date_tbc, label: Date to be confirmed, widget: boolean, default: false, required: false, i18n: duplicate }
+      - name: category
+        label: Category
+        widget: select
+        default: event
+        i18n: duplicate
+        options:
+          - { label: Event, value: event }
+          - { label: News, value: news }
+      - { name: summary, label: One-line summary, widget: string, i18n: true }
+      - { name: body, label: Description, widget: markdown, required: false, i18n: true }
+      - { name: photos, label: "Photos (the first one is the cover)", widget: image, multiple: true, required: false, i18n: duplicate }
+      - { name: machine_translated, label: "Machine translated, not checked yet", widget: boolean, default: false, required: false, i18n: true }
+
+  - name: members
+    label: Members' corner
+    label_singular: story
+    folder: content/members
+    path: "{{slug}}/index"
+    slug: "{{slug}}"
+    media_folder: ""
+    public_folder: ""
+    create: true
+    i18n: true
+    fields:
+      - { name: title, label: Title, widget: string, i18n: true }
+      - { name: date, label: Date, widget: datetime, type: date, format: YYYY-MM-DD, i18n: duplicate }
+      - { name: category, widget: hidden, default: members, i18n: duplicate }
+      - { name: summary, label: One-line summary, widget: string, i18n: true }
+      - { name: body, label: Story, widget: markdown, i18n: true }
+      - { name: photos, label: Photos, widget: image, multiple: true, required: false, i18n: duplicate }
+      - { name: machine_translated, label: "Machine translated, not checked yet", widget: boolean, default: false, required: false, i18n: true }
+
+  - name: settings
+    label: Committee and contact
+    files:
+      - name: committee
+        label: Committee members
+        file: data/committee.yaml
+        fields:
+          - { name: term, label: Term, widget: string }
+          - name: people
+            label: People
+            label_singular: person
+            widget: list
+            summary: "{{role_en}}: {{name_en}}"
+            fields:
+              - { name: role_en, label: Role (English), widget: string }
+              - { name: role_zh, label: Role (Chinese), widget: string }
+              - { name: name_en, label: Name (English), widget: string, required: false }
+              - { name: name_zh, label: Name (Chinese), widget: string, required: false }
+              - { name: college, label: College, widget: string, required: false }
+      - name: contact
+        label: Contact details
+        file: data/contact.yaml
+        fields:
+          - { name: email, label: Association email, widget: string }
+          - { name: facebook, label: Facebook group link, widget: string }

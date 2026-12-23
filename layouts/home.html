@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{ $zh := ne site.Language.Lang "en" }}
+<div class="opening">
+<h1>{{ range split (T "headline") "|" }}<span class="phrase">{{ . }}</span>{{ end }}</h1>
+<p>{{ T "intro" }}</p>
+</div>
+<ol class="year">
+{{ range hugo.Data.year }}
+{{ $img := (resources.Get (printf "art/%s.webp" .art)).Resize "480x webp" }}
+{{ $label := cond $zh .zh .en }}{{ $month := cond $zh .month_zh .month_en }}
+{{ with site.GetPage .post }}<li><a href="{{ .RelPermalink }}"><img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt=""><span><b>{{ $month }}</b>{{ $label }}</span></a></li>{{ end }}
+{{ end }}
+</ol>
+{{ $posts := where site.RegularPages "Section" "in" (slice "events" "members") }}
+{{ $next := first 1 (where (where $posts "Params.category" "event") "Date" "gt" now).ByDate }}
+{{ range $next }}
+<section class="next">
+<h2>{{ T "next" }}</h2>
+<div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ partial "date.html" . }}</p><p>{{ .RawSummary }}</p></div>
+</section>
+{{ end }}
+<section>
+<h2>{{ T "latest" }}</h2>
+{{ range first 4 (where $posts "Date" "le" now).ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}
+<p class="more"><a href="{{ (site.GetPage "/events").RelPermalink }}">{{ T "all_posts" }}</a></p>
+</section>
+{{ end }}

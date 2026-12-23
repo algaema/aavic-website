@@ -1,0 +1,48 @@
+baseURL = "https://example.github.io/aavic-website/"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = true
+buildFuture = true            # upcoming events have future dates
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+
+[params]
+sample = true                 # shows the "sample site" notice; set to false at launch
+
+[imaging.webp]
+quality = 80
+
+[languages.en]
+weight = 1
+locale = "en-AU"
+label = "EN"
+title = "CUHK Alumni Association of Australia - Victoria"
+[languages.zh-hant]
+weight = 2
+locale = "zh-Hant-HK"
+label = "繁"
+title = "香港中文大學澳洲維省校友會"
+
+[[menus.main]]
+identifier = "events"
+pageRef = "/events"
+weight = 10
+[[menus.main]]
+identifier = "photos"
+pageRef = "/photos"
+weight = 20
+[[menus.main]]
+identifier = "members"
+pageRef = "/members"
+weight = 30
+[[menus.main]]
+identifier = "committee"
+pageRef = "/committee"
+weight = 40
+[[menus.main]]
+identifier = "about"
+pageRef = "/about"
+weight = 50
+[[menus.main]]
+identifier = "join"
+pageRef = "/join"
+weight = 60

@@ -1,0 +1,9 @@
+{{ $photos := partial "photos.html" . }}
+<article class="row{{ if not $photos }} row-text{{ end }}" data-category="{{ .Params.category }}">
+{{ with index $photos 0 }}{{ $t := .Fill "480x360 webp" }}<img src="{{ $t.RelPermalink }}" width="480" height="360" alt="" loading="lazy">{{ end }}
+<div>
+<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+<p class="when">{{ partial "date.html" . }}{{ with len $photos }}<span>{{ T "photo_count" (dict "Count" .) }}</span>{{ end }}</p>
+<p>{{ .RawSummary }}</p>
+</div>
+</article>

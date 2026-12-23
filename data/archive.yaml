@@ -1,0 +1,9 @@
+# Album counts scanned from the old photo gallery on 23 December 2026
+albums: { "2022": 4, "2021": 4, "2019": 9, "2018": 10, "2017": 6, "2016": 7, "2015": 9, "2014": 10, "2013": 10, "2012": 4, "2011": 10, "2010": 8, "2009": 1, "2008": 2, "2007": 4, "2006": 6 }
+gallery: https://www.alumni.cuhk.edu.hk/aavic/photo.htm
+pages:
+  - { year: "2009", en: 2009 activities, zh: 2009 年活動, url: "https://www.alumni.cuhk.edu.hk/aavic/2009_activities.htm" }
+  - { year: "2008", en: 2008 activities, zh: 2008 年活動, url: "https://www.alumni.cuhk.edu.hk/aavic/2008_activities.htm" }
+  - { year: "2007", en: 2007 activities, zh: 2007 年活動, url: "https://www.alumni.cuhk.edu.hk/aavic/2007%20activities.htm" }
+  - { year: "2006", en: 2006 activities, zh: 2006 年活動, url: "https://www.alumni.cuhk.edu.hk/aavic/2006_activities.htm" }
+  - { year: "", en: How the Association was formed, zh: 校友會成立經過, url: "https://www.alumni.cuhk.edu.hk/aavic/forming_cuhk-aa-vic.htm" }

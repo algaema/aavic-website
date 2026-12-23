@@ -1,0 +1,6 @@
+{{ define "main" }}{{ $zh := ne site.Language.Lang "en" }}
+<h1>{{ .Title }}</h1>
+<div class="prose">{{ .Content }}<p>{{ T "term" }} {{ hugo.Data.committee.term }}</p></div>
+<dl class="people">
+{{ range hugo.Data.committee.people }}<div><dt>{{ cond $zh .role_zh .role_en }}</dt><dd>{{ with cond $zh .name_zh .name_en }}{{ . }}{{ else }}<i>{{ T "name_pending" }}</i>{{ end }}{{ with .college }} <span>{{ . }}</span>{{ end }}</dd></div>
+{{ end }}</dl>{{ end }}

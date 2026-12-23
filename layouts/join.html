@@ -1,0 +1,2 @@
+{{ define "main" }}<h1>{{ .Title }}</h1><div class="prose">{{ .Content }}</div>
+<dl class="people"><div><dt>{{ T "email" }}</dt><dd><a href="mailto:{{ hugo.Data.contact.email }}">{{ hugo.Data.contact.email }}</a></dd></div><div><dt>Facebook</dt><dd><a href="{{ hugo.Data.contact.facebook }}">{{ T "facebook" }}</a></dd></div></dl>{{ end }}

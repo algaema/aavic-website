@@ -1,0 +1,4 @@
+{{- /* Returns the post's photos as image resources, in the order chosen in the editor */ -}}
+{{- $p := . }}{{ $out := slice -}}
+{{- range .Params.photos }}{{ with $p.Resources.Get (path.Base .) }}{{ $out = $out | append . }}{{ end }}{{ end -}}
+{{- return $out -}}

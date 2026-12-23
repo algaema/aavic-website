@@ -1,0 +1,2 @@
+{{- if .Params.date_tbc }}{{ T "tbc" }}{{ else -}}
+<time datetime="{{ .Date.Format "2006-01-02" }}">{{ if eq site.Language.Lang "en" }}{{ .Date.Format "2 January 2006" }}{{ else }}{{ .Date.Format "2006 年 1 月 2 日" }}{{ end }}</time>{{ end -}}

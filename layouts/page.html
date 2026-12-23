@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{ $photos := partial "photos.html" . }}
+<article class="post">
+<h1>{{ .Title }}</h1>
+<p class="when">{{ partial "date.html" . }}{{ with len $photos }}<span>{{ T "photo_count" (dict "Count" .) }}</span>{{ end }}</p>
+{{ if .Params.machine_translated }}<p class="machine">{{ T "machine" }} {{ range first 1 .Translations }}<a href="{{ .RelPermalink }}">{{ T "read_other" }}</a>{{ end }}</p>{{ end }}
+<div class="prose">{{ .Content }}</div>
+{{ if $photos }}<ul class="album">
+{{ $title := .Title }}{{ range $i, $p := $photos }}{{ $t := $p.Resize "x480 webp" }}{{ $f := $p.Fit "1600x1600 webp" }}
+<li style="--r:{{ div (float $t.Width) $t.Height }}"><a href="{{ $f.RelPermalink }}" aria-label="{{ T "open_photo" }} {{ add $i 1 }}"><img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="{{ $title }}, {{ add $i 1 }}" loading="lazy"></a></li>
+{{ end }}</ul>
+<dialog class="viewer" aria-label="{{ T "photos" }}"><img alt=""><div><button data-go="-1">{{ T "previous" }}</button><button data-go="1">{{ T "nextphoto" }}</button><button data-close>{{ T "close" }}</button></div></dialog>{{ end }}
+</article>
+{{ end }}

@@ -1,0 +1,8 @@
+{{ $here := . }}
+<div class="bar">
+<button class="menu-button" aria-expanded="false" aria-controls="menu">{{ T "menu" }}</button>
+<nav id="menu" aria-label="{{ T "menu" }}"><ul>
+{{ range site.Menus.main }}<li><a href="{{ .URL }}"{{ if or ($here.IsMenuCurrent "main" .) ($here.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ T .Identifier }}</a></li>
+{{ end }}</ul></nav>
+{{ range first 1 .Translations }}<a class="switch" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}" href="{{ .RelPermalink }}">{{ T "switch" }}</a>{{ end }}
+</div>

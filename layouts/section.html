@@ -1,0 +1,7 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<div class="prose">{{ .Content }}</div>
+{{ if eq .Section "events" }}<div class="filter" role="group" aria-label="{{ .Title }}">
+<button aria-pressed="true" data-show="all">{{ T "all" }}</button><button aria-pressed="false" data-show="event">{{ T "event" }}</button><button aria-pressed="false" data-show="news">{{ T "news" }}</button></div>{{ end }}
+{{ range .RegularPages.ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}
+{{ end }}

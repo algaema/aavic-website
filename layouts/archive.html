@@ -1,0 +1,5 @@
+{{ define "main" }}{{ $zh := ne site.Language.Lang "en" }}
+<h1>{{ .Title }}</h1><div class="prose">{{ .Content }}<ul>{{ range hugo.Data.archive.pages }}<li><a href="{{ .url }}">{{ cond $zh .zh .en }}</a></li>{{ end }}</ul></div>
+<h2>{{ T "photos" }}</h2>
+<dl class="bars">{{ range $y, $n := hugo.Data.archive.albums }}<div style="--n:{{ $n }}"><dt>{{ $y }}</dt><dd><span></span>{{ T "albums" (dict "Count" (int $n)) }}</dd></div>{{ end }}</dl>
+<p class="more"><a href="{{ hugo.Data.archive.gallery }}">{{ T "old_gallery" }}</a></p>{{ end }}
